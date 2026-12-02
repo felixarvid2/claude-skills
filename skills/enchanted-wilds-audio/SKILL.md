@@ -68,6 +68,6 @@ boss = driving percussion + minor; dead/victory = stingers/pads. New moods pick 
 ## Optional add-on: generated audio files (fal.ai)
 
 The project default stays procedural. Only if the user explicitly wants recorded-style assets (voice lines, a theme): the cloud sessions where this is built have a proxy that injects credentials for
-`api.fal.ai`; never put keys in code, chat or files. Guardrails: generate offline into `assets-src/audio/` with a manifest (prompt, model, date, seed, licence/terms); keep `<= 100 KB` per SFX and loop
+`api.fal.ai`; never put keys in code, chat or files. Guardrails: generate offline into a new `assets-src/` subfolder with a manifest (prompt, model, date, seed, licence/terms); keep `<= 100 KB` per SFX and loop
 seamlessly (test the seam in-engine); load through a small `decodeAudioData` loader on the existing buses (new `AudioBufferSourceNode` voices must count against `MAX_VOICES` and disconnect on `ended`);
 keep a procedural fallback when decoding fails; no voices imitating real people; fictional characters only; do not ship anything whose terms you have not recorded. Prefer extending the synth first.
