@@ -72,6 +72,11 @@ from `WorldData`; add a case in `resolveTarget` for any new objective type or th
 - [ ] reachable and completable in order (see `enchanted-wilds-world-building` reachability audit)
 - [ ] new objective type: add to `Objective`, `isSatisfied`, `objectiveText`, `resolveTarget`, Panels quest log text, and a Playwright test
 
+Re-entrancy pitfall (a real bug that skipped boss steps): `setFlag` emits `flag:set`, which re-runs
+`QuestSystem.evaluate()` synchronously. When a step completes, increment `step` (and mark `completed`) **before**
+setting its `stepFlags`, otherwise the nested evaluate advances the same quest a second time. Any new code that
+sets flags from inside quest logic must follow the same order.
+
 ## Dialogue (`src/quests/Dialogue.ts`, `src/ui/DialogueBox.ts`)
 
 Nodes are built in code per NPC by `buildDialogue(npcId, ctx, advanced)`: `{speaker, text, choices: [{label, next?, action?}]}`; a choice without `next` closes the dialogue; `action` runs first (start a quest,

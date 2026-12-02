@@ -43,6 +43,10 @@ Fixtures (flags/quests/position) and the full script: `references/playthrough.md
 | skip ahead (dev server only) | `__debug.setFlag(...)`, `__debug.addItem(id, n)`, `__debug.unlockAbility('nova')`, `__debug.addXp(n)`, `__debug.state.data` |
 | hide HUD for scenery shots | `document.getElementById('ui-root').style.visibility = 'hidden'` |
 
+SwiftShader runs at a few fps and `Game.frame()` clamps dt to 0.05, so game-time effects last many real seconds.
+After `startNewGame`/`respawn` the hero blinks for 1.5 game-seconds of i-frames: set `__game.player.iframes = 0`
+before a screenshot, or the hero may be missing from it. Victory needs about 5 game-seconds after the last boss falls.
+
 ## 3. What to run, by scope
 
 - **Narrow change**: the affected behaviour + affected viewports + console check. Say what you skipped.

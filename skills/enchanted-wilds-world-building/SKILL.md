@@ -36,6 +36,10 @@ World = analytic terrain + data-driven content + per-region scenery builders. Ga
 Never place solid scenery (trees, rocks, buildings) without `okSolid(x, z, margin)` or the `sample(..., { solid: true })` option: it already excludes paths, corridors,
 gates and blockers. Add `addBlocker(x, z, r)` for each hand-placed clearing in the builder (see the clearings at the top of `buildForest`).
 
+Collider rotation: `Physics.addBox(..., rot, ...)` uses the **opposite sign** of `Object3D.rotation.y`. Pass
+`-mesh.rotation.y` (as `regions/common.ts` and `Interactables.ts` do), or rotated walls, chests and doors block the wrong area.
+`Player.teleport(x, z)` lands on the terrain (or a low platform), never on top of walls or roofs.
+
 ## Add or change content (procedures)
 
 **New landmark/prop**: write a geometry factory in `src/world/props/structures.ts` using `Builder` (vertex colours, merged) and `cached(key, make)`; place it with `StaticBatch.add/addGround`
