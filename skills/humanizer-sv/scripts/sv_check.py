@@ -159,7 +159,7 @@ def check(text):
     if copula: issues.append("kopula-undvikande: " + ", ".join(re.sub(r"\\b|[()?]", "", k) for k in copula) + ": skriv är/har")
     if vague: issues.append(f"{sum(vague.values())} vaga källor eller samband (experter menar, flera studier, kopplad till): ange källan eller sambandet, annars stryk")
     if comma_conj >= 2 and comma_conj > 0.3 * nw / 100: issues.append(f"{comma_conj} komman före och/men/för/så/eller: stryk kommat eller dela meningen")
-    if comma_rate > 5 and nw >= 80: issues.append(f"{comma_rate} komman per 100 ord (mänsklig svenska ≈ 2,8): korta eller dela meningar")
+
     if band > 0.85 and len(sents) >= 8: issues.append(f"{band:.0%} av meningarna är 8–20 ord (AI ≈ 76 %, människor ≈ 60 %): gör några kortare eller längre")
     if negc: issues.append(f"{negc} negativa kontraster (inte X utan Y / X är inte problemet)")
     if runs: issues.append(f"{len(runs)} serier med 3+ lika långa meningar: slå ihop eller dela")
@@ -172,6 +172,9 @@ def check(text):
     if subj_first > 0.5 and conc_rate < 10: issues.append(f"{subj_first:.0%} av meningarna börjar med subjektet: flytta fram tid, plats, objekt eller bisats (mål ≤ 50 % när texten inte är faktatät)")
     if conc_rate < 5: issues.append(f"konkretion {conc_rate} per 100 ord (under 5 = hög risk): för lite namn, siffror, platser och datum. Starka detektorer flaggar generiskt innehåll oavsett stil. Använd detaljer ur källan eller be användaren om riktiga detaljer. Hitta aldrig på")
     elif conc_rate < 7: res["notering"] = f"konkretion {conc_rate}: medelrisk, höj mot 7 bara med sanna detaljer"
+    if comma_rate > 5 and nw >= 80:
+        res["notering"] = (res.get("notering", "") + "; " if res.get("notering") else "") + \
+            f"{comma_rate} komman per 100 ord (mänsklig svenska i snitt 2,8, men upp till 6): dela långa meningar om det går"
     res["åtgärder"] = issues
     return res
 

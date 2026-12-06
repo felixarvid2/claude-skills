@@ -142,7 +142,8 @@ python3 scripts/sv_check.py omskriven.txt
 ```
 Åtgärda allt i listan `åtgärder`. Målen:
 - inga nivå 1-fraser, tolkande glosor, rättande förbehåll eller negativa kontraster
-- högst ett komma före konjunktion per 300 ord och högst 5 komman per 100 ord
+- högst ett komma före konjunktion per 300 ord, och helst högst 5 komman per 100 ord (det senare är
+  bara en notering: mänsklig svenska varierar 0–6)
 - högst 85 % av meningarna mellan 8 och 20 ord (mänsklig svenska: 12–83 %) och inga serier av jämnlånga
   meningar
 - högst 50 % subjekt först i faktafattig text
