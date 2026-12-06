@@ -12,8 +12,9 @@ texter (se `references/testresultat.md`). Engelska humanizer-regler fungerar bar
 ## Det viktigaste först (uppmätt)
 
 1. **Stilputs räcker mot de svaga detektorerna, inte mot de starka.** Om man tar bort AI-fraser, mallen och
-   typografin går ZeroGPT, Smodin och Grammarly till 0. Undetectable (flerspråkig XLM-klassificerare, samma
-   klass som Copyleaks och Pangram) låg kvar på 60–80 % så länge innehållet var generiskt.
+   typografin går ZeroGPT och Smodin till 0. Undetectable (flerspråkig XLM-klassificerare, samma klass som
+   Copyleaks och Pangram) låg kvar på 60–80 % så länge innehållet var generiskt. Grammarly bytte modell i
+   december 2026 och flaggar nu nästan all AI-berörd svenska (se punkt 5).
 2. **Konkretion är den största spaken mot starka detektorer.** Samma debattartikel gick från 65 till 17 % när
    allmänna påståenden ersattes med namn, siffror, platser och datum. Nyhetstext med tät konkretion fick 10 %.
    Mänskliga svenska texter från före 2020 får 2–18 % i samma detektor.
@@ -23,10 +24,14 @@ texter (se `references/testresultat.md`). Engelska humanizer-regler fungerar bar
 4. **Stryk tolkande glosor.** AI förklarar varje fakta (`vilket tyder på att…`, `har förvaltningen alltså en
    stabil grund att bygga vidare på`, `Bakom den siffran finns…`). Det var den största skillnaden mellan en
    rapport på 68 % och samma rapport på 12 % (och 0 i de andra tre detektorerna).
-5. **Det som "låter mänskligt" enligt engelska humanizers fungerar inte.** Slang och slarv (59 %), korta
+5. **Sätt inte komma före `och`, `men`, `för`, `så`, `eller`.** Mänsklig svenska har 1,2 sådana komman per
+   1 000 ord, AI-original 4,0 och våra egna tidiga omskrivningar 13,6. Att stryka dem tog Grammarly från
+   75–100 till 0 på tre av tio texter och sänkte Undetectable med 1–22 procentenheter. Håll också nere det
+   totala antalet komman (mänsklig svenska har i snitt 2,8 per 100 ord).
+6. **Det som "låter mänskligt" enligt engelska humanizers fungerar inte.** Slang och slarv (59 %), korta
    hackiga fragment, scenöppningar ("Klockan var tjugo i tolv…") och jag-anekdoter med subjektet först
    (53–65 %) flaggades. Långa kommakedjor gav 99 %.
-6. **Hitta aldrig på fakta.** Konkretionen måste vara sann: ur källtexten, ur användarens egna uppgifter
+7. **Hitta aldrig på fakta.** Konkretionen måste vara sann: ur källtexten, ur användarens egna uppgifter
    eller ur källor du har kontrollerat. Saknas detaljer: fråga (steg 1).
 
 ## Arbetsgång
@@ -66,9 +71,15 @@ fördelar → risker → "Sammanfattningsvis… både möjligheter och utmaninga
   Att stryka höjer konkretionen utan att något hittas på.
 - Ingen balanserad för/emot-symmetri om inte genren kräver den. Låt en sida väga tyngre.
 - **Inga tolkande glosor.** Efter en siffra eller ett faktum: lägg inte till vad det "visar", "tyder på",
-  "innebär" eller "säger om". Stryk `alltså`, `vilket ger`, `något som understryker`, `en god grund att bygga
-  vidare på`, `Ett enstaka X bevisar inget, men…`. Står tolkningen för något nytt, skriv den som ett eget
-  påstående med eget innehåll.
+  "innebär" eller "säger om". Stryk `alltså`, `vilket ger`, `något som understryker`, `vilket bidrar till`,
+  `och speglar`, `en god grund att bygga vidare på`, `Ett enstaka X bevisar inget, men…`. Står tolkningen
+  för något nytt, skriv den som ett eget påstående med eget innehåll.
+- **Inga rättande förbehåll** (nytt hos modeller från mitten av 2026): `bör ses som X snarare än Y`,
+  `det visar inte att…`, `ska inte förväxlas med`, `bör skiljas från`. Fyra sådana i en rapport höjde
+  Undetectable från 12 till 18 %.
+- **Inga vaga källor eller samband.** `Experter menar`, `kritiker hävdar`, `flera studier visar`, `forskning
+  visar` utan namn och år: ange källan eller stryk. `förknippad med`, `kopplad till`: säg vad sambandet är
+  (`var vd för`, `undervisade i`).
 - Inget sammanfattande slutstycke. Sluta på en konkret punkt, ett krav med adressat och datum, eller en
   sista iakttagelse.
 - Stycken av olika längd. Ett stycke kan vara en enda mening.
@@ -81,11 +92,17 @@ fördelar → risker → "Sammanfattningsvis… både möjligheter och utmaninga
   låter naturligt, inte i varje mening.
 - **Ingen negativ kontrast.** `inte X utan Y`, `X är inte problemet, problemet är Y`, `Förbud tror vi inte
   på. Däremot…` är den starkaste AI-markören i alla språk som har mätts. Säg Y direkt.
+- **Komma bara där det behövs.** Inget komma före `och`, `men`, `för`, `så` eller `eller` mellan
+  huvudsatser när meningen går att läsa utan. Är meningen så lång att den behöver kommat: dela den hellre i
+  två. (Engelsk vana; se punkt 5 ovan.)
 - **Inga sambandsord först i meningen** (`Dessutom`, `Samtidigt`, `Vidare`, `Därför`). Högst ett per stycke,
   helst inne i meningen.
 - **Rytm per stycke.** Aldrig tre meningar i rad med ungefär samma längd. Blanda en mening på 6–10 ord med en
-  på 20–35. Grammarly markerar just stycken med tre jämnlånga, `och`-bundna påståenden. En lång mening med
-  en parentes eller ett tankstreck klarade sig, där tre korta inte gjorde det.
+  på 20–35. Nyare modeller håller nästan alla meningar mellan 8 och 20 ord (AI-original 76 %, mänsklig
+  svenska 60 %). När en text som klarade sig skrevs om till enbart 8–20-ordsmeningar steg Undetectable från
+  16 till 28 %.
+- **Variera skiljetecknen lite.** En parentes, ett kolon eller ett tankstreck per 150–200 ord, inte fler.
+  Text med bara punkt och komma är ett nytt AI-tecken sedan modellerna slutade med tankstreck.
 - **Inga fragment** av typen `Ingen människa alltså.` eller `Vissa mer än andra.` och inga meningar på 40+
   ord som är kommakedjor. Båda ger höga poäng.
 - Retoriska frågor och kolon som "avslöjar" något: högst en per text.
@@ -101,6 +118,11 @@ Se `references/ai-markorer.md` för hela listan i nivåer. Kort version:
   `ser fram emot möjligheten`.
 - **Nivå 2 (bara ett av varje per text):** `avgörande`, `dessutom`, `samtidigt`, `tydligt`, `central`,
   `innovativ`, `hållbar`, `effektiv`, `potential`, `utmaning`, `möjlighet`, `transparens`, `främja`, `aspekt`.
+- **Skriv `är` och `har`.** AI undviker dem: `fungerar som`, `utgör`, `tjänar som`, `erbjuder`, `bjuder på`,
+  `kan stoltsera med`. Tillsammans med vaga källor höjde det Undetectable från 15 till 38 %.
+- **Enkla verb.** `skrev` (inte `författade`), `flyttade` (inte `omlokaliserades`), `använde` (inte
+  `nyttjade`), `försökte` (inte `gjorde ett försök att`), `dog` (inte `gick bort`). Enligt Wikipedia skriver människor också
+  `den enda`, `den första` och `väldigt` mer än AI gör.
 - Byt inte bara synonym. Skriv det som faktiskt menas (`frigöra tid för mer kreativa uppgifter` → vad
   gör man med tiden?).
 - Behåll vanliga svenska småord där de hör hemma (`ju`, `väl`, `nog`, `ändå`), men strö inte ut dem för
@@ -108,7 +130,8 @@ Se `references/ai-markorer.md` för hela listan i nivåer. Kort version:
 
 ### 5. Typografi (svensk, inte engelsk)
 - Tankstreck: ` – ` (kort, med mellanslag), aldrig `—`. Repliker i nyhetstext börjar med `– `.
-- Citattecken: `”så här”`, inte `“så här”` eller `"så här"`.
+- Citattecken: `”så här”` i redigerad text. Raka `"så här"` är vanligt i snabbt skriven svenska och inget
+  AI-tecken. Engelska `“så här”` är fel på svenska.
 - `25 %` (mellanslag), `1 000` (mellanslag), `EU:s`, `AI:s` (kolon vid genitiv av förkortning).
 - Rubriker med versal bara i första ordet och i egennamn.
 - Ingen Oxford-komma före `och`.
@@ -117,9 +140,13 @@ Se `references/ai-markorer.md` för hela listan i nivåer. Kort version:
 ```bash
 python3 scripts/sv_check.py omskriven.txt
 ```
-Åtgärda allt i listan `åtgärder`. Målen: inga nivå 1-fraser, inga tolkande glosor, inga negativa
-kontraster, inga serier av jämnlånga meningar, högst 50 % subjekt först i faktafattig text, konkretion minst 5
-och helst 7 per 100 ord (bara med sanna detaljer).
+Åtgärda allt i listan `åtgärder`. Målen:
+- inga nivå 1-fraser, tolkande glosor, rättande förbehåll eller negativa kontraster
+- högst ett komma före konjunktion per 300 ord och högst 5 komman per 100 ord
+- högst 85 % av meningarna mellan 8 och 20 ord (mänsklig svenska: 12–83 %) och inga serier av jämnlånga
+  meningar
+- högst 50 % subjekt först i faktafattig text
+- konkretion minst 5 och helst 7 per 100 ord (bara med sanna detaljer)
 
 Kör också faktakontrollen mot källorna (originalet och det användaren har skrivit):
 ```bash
@@ -143,9 +170,10 @@ Kör ZeroGPT, Smodin, Grammarly och Undetectable via deras gratis webbsidor (som
 taget, minst 1 000 tecken för Smodin). Tolkning och kända fel: `references/detektorer.md`. Copyleaks,
 Pangram, GPTZero och Originality kräver konto eller captcha och får kontrolleras för hand.
 
-Rimliga mål: 0 på ZeroGPT, Smodin och Grammarly. Under 20 % på Undetectable, vilket är samma nivå som
-mänskliga svenska texter. Att alltid få exakt 0 i alla detektorer går inte att lova: mänskliga texter får
-också utslag, och ZeroGPT ger formell mänsklig svenska upp till 96 %.
+Rimliga mål: 0 på ZeroGPT och Smodin. Under 20 % på Undetectable, vilket är samma nivå som mänskliga
+svenska texter. Grammarlys modell från december 2026 ger mänsklig svenska 0 men nästan all AI-berörd text
+50–100, även väl omskriven. Kommaregeln ger ofta 0 där, men inte alltid. Att alltid få exakt 0 i alla
+detektorer går inte att lova: ZeroGPT ger formell mänsklig svenska upp till 96 %.
 
 ## Det här fungerade inte (uppmätt, gör inte så)
 | Åtgärd | Undetectable före → efter |
@@ -156,6 +184,8 @@ också utslag, och ZeroGPT ger formell mänsklig svenska upp till 96 %.
 | Scenöppning med klockslag och barnets namn | 62 → 65 |
 | Wikipedia-stil med fakta men allmänna inledningsmeningar | 62 (ZeroGPT 76) |
 | Stilputs utan nya detaljer | 63–70 |
+| Alla meningar 8–20 ord, bara punkt och komma | 16 → 28 |
+| `fungerar som`, `utgör`, `erbjuder` och `Experter menar` | 15 → 38 |
 
 Lägg inte heller in stavfel, särskrivningar eller osynliga tecken: andra humanizer-projekt har mätt att det
 inte hjälper, och det försämrar texten.
@@ -185,7 +215,8 @@ inte hjälper, och det försämrar texten.
 - `scripts/sv_check.py` räknar markörer, ordföljd, rytm, typografi, glosor och konkretion, och listar
   med `--source` detaljer som saknas i källorna. Ingen nätåtkomst.
 - `scripts/detect.js` kör de fyra gratisdetektorerna med Playwright.
-- `references/ai-markorer.md` innehåller hela listan med svenska AI-markörer och ersättningar.
+- `references/ai-markorer.md` innehåller hela listan med svenska AI-markörer och ersättningar, inklusive
+  det som passar svenska ur Wikipedias *Signs of AI writing* (läst december 2026).
 - `references/detektorer.md` beskriver vilka detektorer som spelar roll för svenska, hur de beter sig och hur
   man läser deras siffror.
 - `references/testresultat.md` innehåller alla mätningar bakom reglerna.
