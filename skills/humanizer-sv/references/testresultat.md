@@ -1,4 +1,4 @@
-# Testresultat (november 2026)
+# Testresultat (november–december 2026)
 
 Alla siffror är AI-poäng i procent (0 = mänsklig, 100 = AI) från gratisversionerna av detektorerna, körda med
 `scripts/detect.js`. Smodin-värdet är `completelyGeneratedProbability`, inte teasersiffran på sidan. Texterna
@@ -68,7 +68,7 @@ Slutsats: stilputs räcker mot ZeroGPT, Smodin och Grammarly men inte mot Undete
 | debatt utan nya fakta | 0 | 0 | 0 | 70 | 0 |
 | uppsats utan nya fakta | 23 | 0 | 0 | 63 | 1,6 |
 
-## Grammarly: ablation på ett stycke i brevet
+## Grammarly (gamla modellen, november): ablation på ett stycke i brevet
 
 | Stycke 2 skrivet som | Grammarly |
 |---|---|
@@ -116,12 +116,85 @@ fångade dem.
 Efter första blindrundan fick skillen regeln om tolkande glosor, genreråd för LinkedIn, produkttext och rapport och
 faktakontrollen `--source`.
 
+## December 2026: Wikipedias nya lista och Grammarlys nya modell
+
+Wikipedias *Signs of AI writing* uppdaterades under hösten 2026 med drag från nyare modeller. Tre av dem
+testades genom att föra in dem i texter som redan klarade sig (ZeroGPT / Smodin / Grammarly / Undetectable):
+
+| Test | Före | Efter |
+|---|---|---|
+| T1: bloggen med alla meningar 8–20 ord, bara punkt och komma | UD 16 | 0 / 0 / 100 / 28 |
+| T2: rapporten med fyra rättande förbehåll (`bör ses som … snarare än`, `visar inte att`) | UD 12 | 0 / 0 / 83 / 18 |
+| T3: krönikan med `fungerar som`, `utgör`, `erbjuder`, `Experter menar`, `flera studier` | UD 15 | 0 / 0 / 77 / 38 |
+
+Alla tre höjde Undetectable. Reglerna fick plats i skillen.
+
+### Grammarly bytte modell
+
+I december 2026 svarade Grammarly med en totalsiffra utan markerade stycken. Samma texter som tidigare:
+
+| Grupp | Grammarly nu | Grammarly i november |
+|---|---|---|
+| Mänsklig svenska (4 motioner, 4 Wikipedia) | 0 på alla 8 | 0–28 |
+| AI-original | 52–100 | 0–45 |
+| Omskrivning 1 | 74–100 | 0–33 |
+| Kontrollerade varianter (A–W, E2) | 26–100, de flesta 100 | 0–38 |
+| Blindtest runda 1 / runda 2 | 0–100 / 100 på alla fyra | 0–51 |
+
+Ablation på bloggen (omskrivning 1, Grammarly 100):
+
+| Variant | Grammarly | Undetectable |
+|---|---|---|
+| små bokstäver i meningsbörjan | 0 | – |
+| inga komman alls | 0 | 8 |
+| allt på en rad | 48 | – |
+| slarvig (C) | 26 | – |
+| stavfel | 51 | – |
+| små bokstäver + talspråk | 32 | – |
+| talspråk | 100 | – |
+| bara första halvan | 100 | – |
+
+Små bokstäver och stavfel gör texten sämre och används inte. Komman visade sig vara spåret.
+
+### Komma före konjunktion
+
+| Korpus | Komma före och/men/för/så/eller per 1 000 ord | Andel `och` med komma före |
+|---|---|---|
+| Mänsklig svenska | 1,2 | 3 % |
+| AI-original | 4,0 | 10 % |
+| Våra omskrivningar | 13,6 | 39 % |
+
+Totalt antal komman per 100 ord: mänsklig 2,8, omskrivningar 4,3. Andel meningar på 8–20 ord: AI-original
+76 %, mänsklig 60 %. Parentes, kolon eller tankstreck per 100 ord: mänsklig 0,44, AI 0,17.
+
+Samma texter med bara kommat före konjunktion struket (1–5 komman per text):
+
+| Text | Grammarly före → efter | Undetectable före → efter |
+|---|---|---|
+| E2 krönika | 75 → 0 | 15 → 10 |
+| nyhet | 74 → 0 | 10 → 9 |
+| blogg (alla komman) | 100 → 0 | 16 → 8 |
+| produkttext, runda 2 | 100 → 21 | 45 → 23 |
+| klimatuppsats, runda 2 | 100 → 30 | 62 → 55 |
+| debatt v5 | 55 → 55 | – |
+| rapport, runda 2 | 100 → 57 | – |
+| LinkedIn, runda 2 | 100 → 73 | – |
+| rapport, uppföljning (före ej mätt med nya modellen) | – → 79 | – |
+| brev | 100 → 100 | – |
+| blogg, bara `, och` struket / bara `, men` och `, för` struket | 100 → 33 / 73 | – |
+
+Kommaregeln sänkte Grammarly på sju av tio texter och Undetectable på alla fem som mättes. 0 i Grammarly går
+inte att lova längre.
+
 ## Mönster
 
 1. Konkretion under 3 per 100 ord gav 53–99 i Undetectable oavsett stil. Över 10 gav 10–17.
 2. Samma innehåll med framflyttade led: 63 → 20.
 3. Slang, fragment, scenöppningar och kommakedjor gav inte lägre poäng.
-4. ZeroGPT flaggar formell svenska, även mänsklig. Grammarly flaggar stycken med jämn rytm.
+4. ZeroGPT flaggar formell svenska, även mänsklig. Grammarly flaggade stycken med jämn rytm fram till
+   december 2026. Den nya modellen reagerar på komma före konjunktion.
 5. Tolkande glosor efter varje fakta håller kvar höga poäng även i faktatät text.
 6. Text som bara bygger på allmänkunskap (klimat, AI) är svårast. Egna detaljer hjälper mest.
 7. Ingen variant fick 0 i Undetectable. Mänsklig svensk text får 2–18 där.
+8. Wikipedias drag från 2026 (8–20-ordsmeningar, rättande förbehåll, `fungerar som`, vaga källor) höjde
+   Undetectable med 6–23 procentenheter när de fördes in i texter som klarade sig.

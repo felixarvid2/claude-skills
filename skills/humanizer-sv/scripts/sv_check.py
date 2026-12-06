@@ -37,6 +37,14 @@ GLOSS = [r"vilket (tyder på|visar|innebär|gör att|ger|betyder|understryker|sp
          r"det (visar|tyder på|understryker|speglar) (att|hur)", r"en (stabil|god|solid|bra) grund att bygga vidare på",
          r"bakom (den|de) (siffran|siffrorna) finns", r"(\w+ )?bevisar (inget|ingenting)[^.]*, men", r"\balltså\b",
          r"det säger (en hel del|mycket) om", r"vilket är (ett tecken|en signal) på"]
+# Nya mönster ur Wikipedias Signs of AI writing (december 2026), översatta och testade på svenska
+DISCLAIM = [r"\bsnarare än\b", r"bör (ses|förstås|läsas) som", r"ska inte förväxlas med", r"bör skiljas från",
+            r"\b(det|detta|siffran|resultatet) (visar|innebär|betyder) inte att"]
+COPULA = [r"\b(fungerar|tjänar|agerar) som\b", r"\butgör\b", r"\berbjuder\b", r"\bbjuder på\b", r"\bkännetecknas av\b",
+          r"kan stoltsera med"]
+VAGUE = [r"\b(experter|kritiker|forskare|bedömare|observatörer) (menar|anser|hävdar|påpekar|varnar)",
+         r"\bflera (studier|undersökningar|källor|rapporter)\b", r"\bforskning(en)? (visar|tyder på)", r"\bmånga (menar|anser)\b",
+         r"\b(förknippad|förknippat|förknippade|kopplad|kopplat|kopplade) (med|till)\b"]
 CONNECTOR_OPEN = {"dessutom", "samtidigt", "vidare", "därutöver", "slutligen", "avslutningsvis", "sammanfattningsvis",
                   "därför", "således", "följaktligen"}
 
@@ -90,13 +98,23 @@ def check(text):
     short_frag = sum(1 for x in lens if x <= 4)
     long_chain = sum(1 for s in sents if len(words(s)) >= 40 and s.count(",") >= 4)
     gloss = {pat: n for pat in GLOSS if (n := len(re.findall(pat, low)))}
+    disclaim = {pat: n for pat in DISCLAIM if (n := len(re.findall(pat, low)))}
+    copula = {pat: n for pat in COPULA if (n := len(re.findall(pat, low)))}
+    vague = {pat: n for pat in VAGUE if (n := len(re.findall(pat, low)))}
+    # Komman: komma före konjunktion är en engelsk vana (mänsklig svenska 1,2 per 1 000 ord, AI 4, våra
+    # tidiga omskrivningar 13,6). Totalt: mänsklig svenska 2,8 komman per 100 ord.
+    nw = max(1, len(words(text)))
+    comma_conj = len(re.findall(r",\s+(och|men|för|så|eller)\s", low))
+    comma_rate = round(100 * text.count(",") / nw, 1)
+    band = round(sum(1 for x in [len(words(s)) for s in sents] if 8 <= x <= 20) / max(1, len(sents)), 2)
+    other_punct = len(re.findall(r"\(|:\s| – |;", text))
     # Negativ kontrast
     negc = len(re.findall(r"\binte\b[^.!?]{0,80}\b(utan|däremot)\b", low)) + len(re.findall(r"är inte [^.!?]{1,40}\. (problemet|det|frågan)", low))
     # Typografi
     typo = {}
     if "—" in text: typo["långt tankstreck — (svenska använder – med mellanslag)"] = text.count("—")
     if re.search(r"\s-\s", text): typo["bindestreck som tankstreck (svenska: – )"] = len(re.findall(r"\s-\s", text))
-    if re.search(r"[“\"]", text): typo["engelska citattecken (svenska: ” ”)"] = len(re.findall(r"[“\"]", text))
+    if re.search(r"[“„]", text): typo["engelska citattecken “ ” (svenska: ” ”)"] = len(re.findall(r"[“„]", text))
     if re.search(r"\d%", text): typo["procent utan mellanslag (svenska: 25 %)"] = len(re.findall(r"\d%", text))
     if re.search(r"\b\d{1,3},\d{3}\b", text): typo["tusentalskomma (svenska: 1 000)"] = 1
     if re.search(r"\b[A-ZÅÄÖ]{2,}s\b", text): typo["genitiv utan kolon (EU:s, AI:s)"] = len(re.findall(r"\b[A-ZÅÄÖ]{2,}s\b", text))
@@ -128,12 +146,21 @@ def check(text):
         "korta_fragment(<=4 ord)": short_frag, "kommakedjor(>=40 ord)": long_chain,
         "styckelängder": plens, "kolon_inledning": colons, "frågor": qs, "parenteser": paren,
         "typografi": typo, "konkretion_per_100_ord": conc_rate,
+        "rättande_förbehåll": disclaim, "kopula_undvikande": copula, "vaga_källor_och_samband": vague,
+        "komma_före_konjunktion": comma_conj, "komman_per_100_ord": comma_rate,
+        "andel_meningar_8_20_ord": band, "parentes_kolon_tankstreck": other_punct,
     }
     # Bedömning (trösklar kalibrerade på testkorpusen, se references/testresultat.md)
     if t1: issues.append(f"{sum(t1.values())} nivå 1-fraser: skriv om dem")
     if t2: issues.append("upprepade nivå 2-ord: " + ", ".join(f"{k}×{v}" for k, v in t2.items()))
     if conn_open: issues.append("meningar som börjar med sambandsord: " + ", ".join(conn_open))
     if gloss: issues.append(f"{sum(gloss.values())} tolkande glosor (vilket tyder på…, alltså, en god grund att bygga vidare på): låt fakta stå utan förklaring")
+    if disclaim: issues.append(f"{sum(disclaim.values())} rättande förbehåll (snarare än, bör ses som, visar inte att): säg det positiva påståendet")
+    if copula: issues.append("kopula-undvikande: " + ", ".join(re.sub(r"\\b|[()?]", "", k) for k in copula) + ": skriv är/har")
+    if vague: issues.append(f"{sum(vague.values())} vaga källor eller samband (experter menar, flera studier, kopplad till): ange källan eller sambandet, annars stryk")
+    if comma_conj >= 2 and comma_conj > 0.3 * nw / 100: issues.append(f"{comma_conj} komman före och/men/för/så/eller: stryk kommat eller dela meningen")
+
+    if band > 0.85 and len(sents) >= 8: issues.append(f"{band:.0%} av meningarna är 8–20 ord (AI ≈ 76 %, människor ≈ 60 %): gör några kortare eller längre")
     if negc: issues.append(f"{negc} negativa kontraster (inte X utan Y / X är inte problemet)")
     if runs: issues.append(f"{len(runs)} serier med 3+ lika långa meningar: slå ihop eller dela")
     if short_frag >= 3: issues.append(f"{short_frag} korta fragment: humaniseringsstil som detektorer känner igen")
@@ -145,6 +172,9 @@ def check(text):
     if subj_first > 0.5 and conc_rate < 10: issues.append(f"{subj_first:.0%} av meningarna börjar med subjektet: flytta fram tid, plats, objekt eller bisats (mål ≤ 50 % när texten inte är faktatät)")
     if conc_rate < 5: issues.append(f"konkretion {conc_rate} per 100 ord (under 5 = hög risk): för lite namn, siffror, platser och datum. Starka detektorer flaggar generiskt innehåll oavsett stil. Använd detaljer ur källan eller be användaren om riktiga detaljer. Hitta aldrig på")
     elif conc_rate < 7: res["notering"] = f"konkretion {conc_rate}: medelrisk, höj mot 7 bara med sanna detaljer"
+    if comma_rate > 5 and nw >= 80:
+        res["notering"] = (res.get("notering", "") + "; " if res.get("notering") else "") + \
+            f"{comma_rate} komman per 100 ord (mänsklig svenska i snitt 2,8, men upp till 6): dela långa meningar om det går"
     res["åtgärder"] = issues
     return res
 
