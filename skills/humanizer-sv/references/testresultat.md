@@ -206,8 +206,9 @@ Wikipediatexterna blir det 0 på 20 av 20.
 | krönikan + 4 AI-meningar (cirka 30 % av texten) | 28 |
 | hälften av varje, i två block eller varannan mening | 44–49 |
 
-Grammarly bedömer texten i block och anger hur stor andel som ser AI-skriven ut. Under ungefär 20 % visas 0
-(lägsta värdet över 0 i alla tester var 21). Ingen enskild mening i brevet avgjorde: att ta bort vilken
+Grammarly bedömer texten i block och anger hur stor andel som ser AI-skriven ut. En eller två AI-meningar
+mitt i mänsklig text syns inte alls, troligen för att blocket då domineras av den mänskliga texten. Tre
+godkända omskrivningar plus ett AI-original (721 ord, 20 % AI) gav 16. Ingen enskild mening i brevet avgjorde: att ta bort vilken
 som helst av elva meningar gav fortfarande 100.
 
 ### Ytändringar
@@ -314,6 +315,10 @@ AI-texter, utan extra detaljer. Siffror: ZeroGPT / Grammarly / Undetectable.
 
 Grammarly-värdena efter omskrivningen mättes om oberoende. Utan varvet hade krönikan blivit sämre än
 originalet i Grammarly. Agenten hittade inga påhittade fakta (`--source`) och behöll repliken ordagrant.
+
+Hur stabil är en 0:a? Sex småändringar var i tre av texterna (ett ord eller en fras utbytt, till exempel
+`jobbar` → `arbetar`, `Lamporna` → `Belysningen`): 17 av 18 låg kvar på 0. En gick till 30
+(`kommer att ha nytta av den i vardagen` → `får det lättare i vardagen`). Mät igen efter egna ändringar.
 
 ## Mönster
 

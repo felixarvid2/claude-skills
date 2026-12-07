@@ -111,7 +111,8 @@ fördelar → risker → "Sammanfattningsvis… både möjligheter och utmaninga
   - `Det är lugnare där, bättre vatten och mindre ryssar, även om de hittar dit också.` → `Det är lugnare där
     och vattnet är bättre. Ryssarna har visserligen hittat dit också, men de är färre.`
   Det är den viktigaste regeln mot Grammarly (se punkt 3 ovan). Den får texten att låta rakare, inte
-  slarvigare: inga stavfel, inget talspråk.
+  slarvigare: inga stavfel, inget talspråk. Inskott och uppräkningar är inte fel i sig: mänskliga Wikipediatexter och
+  motioner med flera sådana fick 0. Det är i AI-text de fäller avgörandet, så bryt upp dem där.
 - **Variera fundamentet där det låter naturligt.** I text med få fakta: högst hälften av meningarna med
   subjektet först (nyhetstext med tät konkretion klarade sig med hälften). Det sänker Undetectable men inte
   Grammarly, så offra aldrig den enkla meningsbyggnaden för det. Flytta fram tid
@@ -213,7 +214,8 @@ eller två varv. Undetectable sjönk samtidigt från 69–99 till 19–45. Ofta 
 håller kvar ett block: `Annars använder jag AI hela tiden, Google Translate till spanskan och Spotify när jag
 tränar.` gav 100, och samma stycke med en enkel sista mening gav 0.
 
-Får texten redan 0 och användaren bara vill ha låga poäng: ändra så lite som möjligt.
+Får texten redan 0 och användaren bara vill ha låga poäng: ändra så lite som möjligt. En 0:a tål oftast småändringar
+(17 av 18 i testet), men mät igen om användaren ändrar mer än enstaka ord.
 
 Kör ZeroGPT, Smodin, Grammarly och Undetectable via deras gratis webbsidor (som en vanlig besökare, en text i
 taget, minst 1 000 tecken för Smodin). Tolkning och kända fel: `references/detektorer.md`. Copyleaks,
