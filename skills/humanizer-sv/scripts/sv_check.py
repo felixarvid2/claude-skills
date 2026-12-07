@@ -104,7 +104,7 @@ def check(text):
     lens = [len(words(s)) for s in sents]
     def is_frag(s_):  # kort och utan finit verb: "Vissa mer än andra." men inte "Torsken var perfekt stekt."
         w = [x.lower() for x in words(s_)]
-        return len(w) <= 4 and not any(x in FINITE or re.fullmatch(r"\w{2,}(ar|er|ir|or|de|te|dde|tte|ade|ts|ds)", x) for x in w)
+        return len(w) <= 4 and not any(x in FINITE or x != "inte" and re.fullmatch(r"\w{2,}(ar|er|ir|or|de|te|dde|tte|ade|ts|ds)", x) for x in w)
     short_frag = sum(1 for s_ in sents if is_frag(s_))
     long_chain = sum(1 for s in sents if len(words(s)) >= 40 and s.count(",") >= 4)
     gloss = {pat: n for pat in GLOSS if (n := len(re.findall(pat, low)))}
