@@ -186,15 +186,197 @@ Samma texter med bara kommat före konjunktion struket (1–5 komman per text):
 Kommaregeln sänkte Grammarly på sju av tio texter och Undetectable på alla fem som mättes. 0 i Grammarly går
 inte att lova längre.
 
+## December 2026, del 2: vad Grammarly reagerar på
+
+Grammarly kördes via sin webbsida med `detect.js` (en ny sida per text). Samma text gav samma siffra varje
+gång.
+
+### Mänsklig svenska
+
+Tolv nya mänskliga texter från Språkbankens korpusar (Bloggmix 2012 och 2015, Familjeliv, Flashback, GP 2010),
+130–330 ord, med stavfel och allt: **0 på alla tolv.** Tillsammans med de åtta motionerna och
+Wikipediatexterna blir det 0 på 20 av 20.
+
+### Siffran är en andel
+
+| Blandning (GP-krönika + brev skrivet av AI) | Grammarly |
+|---|---|
+| bara brevet | 100 |
+| krönikan + 1 eller 2 AI-meningar | 0 |
+| krönikan + 4 AI-meningar (cirka 30 % av texten) | 28 |
+| hälften av varje, i två block eller varannan mening | 44–49 |
+
+Grammarly bedömer texten i block och anger hur stor andel som ser AI-skriven ut. En eller två AI-meningar
+mitt i mänsklig text syns inte alls, troligen för att blocket då domineras av den mänskliga texten. Tre
+godkända omskrivningar plus ett AI-original (721 ord, 20 % AI) gav 16. Ingen enskild mening i brevet avgjorde: att ta bort vilken
+som helst av elva meningar gav fortfarande 100.
+
+### Ytändringar
+
+| Ändring | brev | LinkedIn | rapport |
+|---|---|---|---|
+| ingen | 100 | 73 | 79 |
+| två mellanslag efter punkt | 0 | 0 | 35 |
+| små bokstäver i meningsbörjan | 100 | 73 | 35 |
+| inga komman | 100 | 33 | 35 |
+| utropstecken eller tre punkter i tre meningar | 100 | 33 | 79 |
+| allt i ett stycke | 100 | 73 | 62 |
+| varje mening på egen rad eller som eget stycke | 100 | 71 | 79 |
+| smiley, semikolon, mellanslag i radslut | 100 | 73 | 79 |
+
+Två mellanslag efter punkt gav också 0 på oredigerade AI-texter (brev 73 → 0, nyhet 52 → 0, debatt
+100 → 34). Det är ett fel i hur Grammarly läser in texten och används inte i skillen. Ett enda utbytt
+skiljetecken kunde flytta LinkedIn-texten från 73 till 33: blocken ligger nära gränsen.
+
+### En människas utkast, putsat av AI
+
+| Text | Lätt putsad (stavning, komman) | Putsad (tydligare meningar, samma ordning och ordval) | Omskriven av AI med samma innehåll |
+|---|---|---|---|
+| Flashback, resor | 0 | 0 | 100 |
+| Blogg 2012 | 0 | 0 | 58 |
+| GP-krönika | – | 0 | 42 |
+
+Stödord gjorda av samma texter och utskrivna nära användarens ord: 0, 0 och 53.
+
+### En mening kan avgöra ett stycke
+
+I Pattaya-texten gav första stycket ensamt 100. Byte av en mening i taget mellan den flaggade och en ren
+version visade att bara den sista meningen spelade roll:
+
+| Sista meningen | Grammarly |
+|---|---|
+| Det är lugnare där, bättre vatten och mindre ryssar, även om de hittar dit också. | 100 |
+| Det är lugnare där och bättre vatten och mindre ryssar, även om de hittar dit också. | 0 |
+| Det är lugnare där, bättre vatten och mindre ryssar. | 0 |
+| Jag tycker det är lugnare där, bättre vatten och mindre ryssar, även om de hittar dit också. | 100 |
+| Det är lugnare där och bättre vatten, även om ryssarna hittar dit också. | 100 |
+| Vattnet är bättre och det är lugnare, även om ryssarna hittar dit också. | 0 |
+| Det är lugnare där och vattnet är bättre. Ryssarna har visserligen hittat dit också, men de är färre. | 0 |
+
+### Meningsbyggnad eller ordval
+
+Brevets andra stycke (67 ord, mätt ensamt):
+
+| Variant | Grammarly |
+|---|---|
+| original: `…på Kodkraft i Örebro, ett IT-bolag med ett åttiotal anställda`, `…till Jira, ett arbete som jag fick leda och som tog…` | 100 |
+| utan inskott, utan uppräkningar, eller utan båda | 100 |
+| enkel byggnad (`Jag har jobbat på Kodkraft… Företaget har… Jag ledde det och det tog…`) | 0 |
+| enkel byggnad med originalets ord | 0 |
+| originalets byggnad med enkla ord | 100 |
+| enkel byggnad med komma före `och` | 0 |
+| enkel byggnad med framflyttade led | 0 |
+
+### Enkel meningsbyggnad på hela texter
+
+| Text | Före (ZeroGPT / Grammarly / Undetectable) | Enkel byggnad |
+|---|---|---|
+| brev (omskrivning från november) | – / 100 / 28 | 0 / 0 / 14 |
+| LinkedIn (blindrunda 2, Grammarly efter kommaregeln) | 0 / 73 / 41 | 0 / 0 / 33 |
+| rapport, sex korta stycken | 0 / 79 / 39 | 0 / 79 / 21 |
+| rapport, tre långa stycken | | – / 0 / – |
+| rapport som mejl i talton / som punktlista | | – / 65 / – , – / 74 / – |
+| produkttext (från AI-original) | 76 / 100 / 84 | 0 / 0 / 38 |
+| klimatuppsats (från blindrunda 2) | 79 / 100 / 62 | – / 29 / 27 |
+| debattartikel (från AI-original, inga detaljer) | 100 / 100 / 99 | – / 75 / 54 |
+| uppsats om AI, skriven direkt i enkel stil (inga detaljer) | – | – / 100 / 35 |
+
+Styckesvarvet (`detect.js --paragraphs`, tre varianter per flaggat stycke, bara enkel byggnad och samma
+fakta): en eller två av tre varianter fick 0.
+
+| Text | Efter ett varv (ZeroGPT / Grammarly / Undetectable) |
+|---|---|
+| klimatuppsats | 35 / 0 / 14 |
+| debattartikel | 0 / 0 / 54 |
+| uppsats om AI | – / 27–100 / 39 |
+
+Texter utan egna detaljer är fortfarande svårast, nu i båda de starka detektorerna.
+
+Bara meningsbyggnaden ändrad i två AI-original, klyschorna kvar: brev 73 → 29, nyhet 52 → 51 i Grammarly
+(Undetectable 83 och 74). Strukturen räcker inte ensam. Resten av skillen behövs.
+
+En uppsats om AI med påhittade elevdetaljer (simulerade svar på detaljfrågan) fick 100 / Undetectable 57.
+Första stycket fastnade på 100 i tre varianter. Det var inte ämnet: bara den sista meningen, `Annars använder
+jag AI hela tiden utan att tänka på det, Google Translate till spanskan och Spotify när jag tränar.`, avgjorde.
+Med en enkel sista mening fick stycket 0. Ihopsatt med ett godkänt andra stycke fick hela texten ändå 44,
+eftersom blocken delas annorlunda i hela texten.
+
+### Blindrunda 3
+
+En ny agent fick bara den uppdaterade skillen (enkel meningsbyggnad, `--paragraphs`-varvet) och fyra nya
+AI-texter, utan extra detaljer. Siffror: ZeroGPT / Grammarly / Undetectable.
+
+| Text | AI-original | Efter steg 0–6 (bara Grammarly) | Efter 1–2 Grammarly-varv |
+|---|---|---|---|
+| nyhet, cykelbana | 97 / 70 / 85 | – / 57 / – | 52 / 0 / 45 |
+| personligt brev, lager | 64 / 61 / 74 | – / 58 / – | 0 / 0 / 32 |
+| blogg, Lissabon | 52 / 0 / 69 | – / 0 / – | 0 / 0 / 19 |
+| krönika, samtalston | 95 / 54 / 99 | – / 71 / – | 0 / 0 / 26 |
+
+Grammarly-värdena efter omskrivningen mättes om oberoende. Utan varvet hade krönikan blivit sämre än
+originalet i Grammarly. Agenten hittade inga påhittade fakta (`--source`) och behöll repliken ordagrant.
+
+Hur stabil är en 0:a? Sex småändringar var i tre av texterna (ett ord eller en fras utbytt, till exempel
+`jobbar` → `arbetar`, `Lamporna` → `Belysningen`): 17 av 18 låg kvar på 0. En gick till 30
+(`kommer att ha nytta av den i vardagen` → `får det lättare i vardagen`). Mät igen efter egna ändringar.
+
+### Blindrunda 4: skoltexter utan detaljer
+
+Samma upplägg som runda 3, men tre allmänna skoltexter och en elev utan egna detaljer. ZeroGPT / Grammarly /
+Undetectable.
+
+| Text | AI-original | Efter skillen (agent) | Mallen bruten för hand, samma fakta |
+|---|---|---|---|
+| uppsats, sociala medier | 97 / 100 / 99 | 17 / 70 / 52 | – / 0 / 26 och – / 0 / 33 |
+| debattinlägg, skolmat | 23 / 0 / 78 | 0 / 0 / 64 | |
+| argumenterande, fyradagarsvecka | 77 / 100 / 84 | 0 / 28 / 45 | – / 0 / 23 och – / 46 / 24 |
+
+Agenten behöll dispositionen inledning → för → emot → slutsats. I uppsatsen fick inget block 0 efter två
+varv, och i den argumenterande texten fick varje block 0 men helheten 28. När innehållet skrevs om i två
+stycken med ståndpunkten först och motargumentet inbakat fick tre av fyra versioner 0. Debattinläggets
+original fick redan 0, och agentens första utkast höjde det till 38 innan varvet tog ner det igen.
+
+### Blindrunda 5: samma upplägg efter mallregeln
+
+Tre nya allmänna skoltexter, ny agent med regeln att bryta dispositionen även utan detaljer. ZeroGPT /
+Grammarly / Undetectable, mätt om oberoende.
+
+| Text | AI-original | Efter skillen |
+|---|---|---|
+| mobilförbud i skolan | 100 / 100 / 79 | 0 / 0 / 44 |
+| varför unga läser mindre | 97 / 100 / 99 | 55 / 0 / 44 |
+| kärnkraft | 100 / 66 / 99 | 82 / 0 / 70 |
+
+Grammarly gick till 0 på alla tre. Mobiltexten fastnade på 35 trots att varje block fick 0 och gick till 0
+först när den skrevs om som ett stycke med ståndpunkten först. Undetectable och ZeroGPT ligger kvar högt
+när det inte finns några egna detaljer, precis som tidigare.
+
+### Blindrunda 6: blandade genrer
+
+| Text | AI-original | Efter steg 0–6 (bara Grammarly) | Efter skillen |
+|---|---|---|---|
+| mejl till kollegor | 90 / 27 / 99 | – / 63 / – | 0 / 0 / 80 |
+| projektrapport | 96 / 45 / 59 | – / 100 / – | 16 / 0 / 30 |
+| restaurangrecension | 49 / 63 / 86 | – / 0 / – | 0 / 0 / 45 |
+| uppsats, 317 ord | 98 / 55 / 86 | – / 100 / – | 82 / 0 / 76 |
+
+Grammarly 0 på alla fyra efter ett eller två varv (uppsatsen dessutom en omgörning av dispositionen).
+Utkasten som hackade upp texten i korta meningar låg högre än originalen. I varvet var det varianterna som
+låg närmast originalets meningar som fick 0. Uppsatsen krympte från 317 till 212 ord och tappade en poäng.
+
 ## Mönster
 
 1. Konkretion under 3 per 100 ord gav 53–99 i Undetectable oavsett stil. Över 10 gav 10–17.
 2. Samma innehåll med framflyttade led: 63 → 20.
 3. Slang, fragment, scenöppningar och kommakedjor gav inte lägre poäng.
 4. ZeroGPT flaggar formell svenska, även mänsklig. Grammarly flaggade stycken med jämn rytm fram till
-   december 2026. Den nya modellen reagerar på komma före konjunktion.
+   december 2026. Den nya modellen reagerar på AI:s packade meningsbyggnad (inskott, svansar, uppräkningar)
+   och på komma före konjunktion, inte på ordval.
 5. Tolkande glosor efter varje fakta håller kvar höga poäng även i faktatät text.
 6. Text som bara bygger på allmänkunskap (klimat, AI) är svårast. Egna detaljer hjälper mest.
 7. Ingen variant fick 0 i Undetectable. Mänsklig svensk text får 2–18 där.
 8. Wikipedias drag från 2026 (8–20-ordsmeningar, rättande förbehåll, `fungerar som`, vaga källor) höjde
    Undetectable med 6–23 procentenheter när de fördes in i texter som klarade sig.
+9. En människas eget utkast som AI bara putsar får 0 i Grammarly. Samma innehåll omskrivet av AI får 42–100.
+10. AI:s disposition (inledning, för, emot, balanserad slutsats) håller kvar Grammarly även när varje mening är enkel. Bryt den även utan nya detaljer.
+11. Enkel meningsbyggnad betyder upplösta inskott och svansar, inte korta meningar. Uppstyckad text höjde Grammarly.
