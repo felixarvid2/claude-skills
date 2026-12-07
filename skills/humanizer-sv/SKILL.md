@@ -75,7 +75,7 @@ Om texten är generisk, **fråga användaren** efter 3–6 riktiga detaljer som 
 
 Fråga en gång. Har användaren redan sagt att det inte finns några detaljer, fråga inte igen. Kan eller vill
 användaren inte svara: skriv om ändå med det som finns och med fakta du säkert vet (en roman, en
-rapport från IPCC, ett riksdagsbeslut). Lista sedan i ditt svar, inte i den färdiga texten, var detaljer
+rapport från IPCC, ett riksdagsbeslut), om inte användaren har sagt att inga nya fakta får läggas till. Lista sedan i ditt svar, inte i den färdiga texten, var detaljer
 skulle göra mest nytta (`ett eget exempel i stycke 2`, `källa med år i stycke 3`). Säg rakt ut att starka
 detektorer troligen ger högt utslag utan dem. I testet låg en klimatuppsats byggd på allmänkunskap kvar på
 73 %. Med två egna detaljer från eleven sjönk den till 47 %.
@@ -90,7 +90,9 @@ Undetectable sjönk från 45–52 till 23–33 %. Gör så här:
 - Börja i materialet: en siffra, ett beslut, en iakttagelse. Inte i en allmän bakgrund.
 - Stryk meningar som inte bär information ("Det är viktigt att komma ihåg att varje situation är unik").
   Att stryka höjer konkretionen utan att något hittas på.
-- Ingen balanserad för/emot-symmetri om inte genren kräver den. Låt en sida väga tyngre.
+- Ingen balanserad för/emot-symmetri om inte genren kräver den. Låt en sida väga tyngre, men ta inte
+  ställning åt användaren: utgå från originalets slutsats (`en del av en bredare energimix` blir `Sverige
+  ska bygga ny kärnkraft och samtidigt fortsätta med vind och sol`).
 - **Inga tolkande glosor.** Efter en siffra eller ett faktum: lägg inte till vad det "visar", "tyder på",
   "innebär" eller "säger om". Stryk `alltså`, `vilket ger`, `något som understryker`, `vilket bidrar till`,
   `och speglar`, `en god grund att bygga vidare på`, `Ett enstaka X bevisar inget, men…`. Står tolkningen
@@ -215,9 +217,11 @@ som får 0 och mät sedan hela texten igen. Ett block kan få en annan siffra en
 är helheten som räknas. Gör högst två sådana varv. Rätta inte rytm eller ordföljd efteråt (det kan höja
 Grammarly igen), bara riktiga fel. Läs texten till sist: den ska fortfarande vara bra svenska.
 
-**Fastnar texten ändå** (alla block får 0 men helheten inte, eller inget block går ner efter två varv): då
-är det oftast dispositionen och inte meningarna. Gör om helheten enligt steg 2: färre stycken, ståndpunkten
-först, inget för/emot-schema. Det tog båda texterna som hade fastnat i testet till 0. Hjälper inte det:
+**Fastnar texten ändå** (alla block får 0 men helheten inte, eller inget block går ner): då är det oftast
+dispositionen och inte meningarna. Det får du göra redan efter första varvet, och det räknas inte som ett av
+de två. Varianter får ändra styckeindelningen. Gör om helheten enligt steg 2: färre stycken, ståndpunkten
+först, inget för/emot-schema. Det tog båda texterna som hade fastnat i testet till 0, och i nästa blindrunda
+gick tre allmänna skoltexter från 100, 100 och 66 till 0 med det. Hjälper inte det:
 säg till användaren vad som höll kvar poängen och var egna detaljer eller ett eget utkast skulle hjälpa mest.
 
 I blindtestet fick fyra nya AI-texter 57, 58, 0 och 71 i Grammarly efter steg 0–6 och 0 på alla fyra efter ett

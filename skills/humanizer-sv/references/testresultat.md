@@ -336,6 +336,21 @@ varv, och i den argumenterande texten fick varje block 0 men helheten 28. När i
 stycken med ståndpunkten först och motargumentet inbakat fick tre av fyra versioner 0. Debattinläggets
 original fick redan 0, och agentens första utkast höjde det till 38 innan varvet tog ner det igen.
 
+### Blindrunda 5: samma upplägg efter mallregeln
+
+Tre nya allmänna skoltexter, ny agent med regeln att bryta dispositionen även utan detaljer. ZeroGPT /
+Grammarly / Undetectable, mätt om oberoende.
+
+| Text | AI-original | Efter skillen |
+|---|---|---|
+| mobilförbud i skolan | 100 / 100 / 79 | 0 / 0 / 44 |
+| varför unga läser mindre | 97 / 100 / 99 | 55 / 0 / 44 |
+| kärnkraft | 100 / 66 / 99 | 82 / 0 / 70 |
+
+Grammarly gick till 0 på alla tre. Mobiltexten fastnade på 35 trots att varje block fick 0 och gick till 0
+först när den skrevs om som ett stycke med ståndpunkten först. Undetectable och ZeroGPT ligger kvar högt
+när det inte finns några egna detaljer, precis som tidigare.
+
 ## Mönster
 
 1. Konkretion under 3 per 100 ord gav 53–99 i Undetectable oavsett stil. Över 10 gav 10–17.

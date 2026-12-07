@@ -9,6 +9,10 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 let args = process.argv.slice(2), only = ['zerogpt', 'smodin', 'grammarly', 'undetectable'];
+if (!args.length || args.includes('--help') || args.includes('-h')) {
+  console.log('Användning: node detect.js [--only zerogpt,smodin,grammarly,undetectable] [--details] [--paragraphs] fil.txt ...');
+  process.exit(0);
+}
 if (args[0] === '--only') { only = args[1].split(','); args = args.slice(2); }
 const DETAILS = args.includes('--details'), PARAS = args.includes('--paragraphs');
 args = args.filter(a => a !== '--details' && a !== '--paragraphs');
