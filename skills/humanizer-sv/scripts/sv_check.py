@@ -45,6 +45,13 @@ COPULA = [r"\b(fungerar|tjänar|agerar) som\b", r"\butgör\b", r"\berbjuder\b", 
 VAGUE = [r"\b(experter|kritiker|forskare|bedömare|observatörer) (menar|anser|hävdar|påpekar|varnar)",
          r"\bflera (studier|undersökningar|källor|rapporter)\b", r"\bforskning(en)? (visar|tyder på)", r"\bmånga (menar|anser)\b",
          r"\b(förknippad|förknippat|förknippade|kopplad|kopplat|kopplade) (med|till)\b"]
+# Packad meningsbyggnad: inskott, svansar och tredelade uppräkningar. Svag signal (mänsklig svenska 0–2,2
+# per 100 ord, AI 0,6–3,3), därför bara en notering med exempel. Se SKILL.md steg 3, "Bygg enkelt".
+PACKED = {"inskott": r",\s+(ett|en)\s+[\wåäö-]+(\s+[\wåäö-]+){0,3}\s+(med|som|där|för)\b",
+          "som … och som": r"\bsom\b[^.!?]{1,60}\boch som\b",
+          "vilket/något som-svans": r",\s+(vilket|något som)\b",
+          "även om-svans": r",\s+(även om|trots att|samtidigt som)\b",
+          "uppräkning A, B och C": r"\b[\wåäö-]+(\s[\wåäö-]+)?,\s[\wåäö-]+(\s[\wåäö-]+){0,2}\s(och|samt|eller)\s[\wåäö-]+"}
 CONNECTOR_OPEN = {"dessutom", "samtidigt", "vidare", "därutöver", "slutligen", "avslutningsvis", "sammanfattningsvis",
                   "därför", "således", "följaktligen"}
 
@@ -91,7 +98,7 @@ def check(text):
         i = 0
         while i < len(L) - 2:
             j = i
-            while j + 1 < len(L) and abs(L[j + 1] - L[i]) <= 4: j += 1
+            while j + 1 < len(L) and max(L[i:j + 2]) - min(L[i:j + 2]) <= 4: j += 1
             if j - i >= 2: runs.append((L[i:j + 1], sentences(p)[i][:60])); i = j + 1
             else: i += 1
     lens = [len(words(s)) for s in sents]
@@ -108,6 +115,11 @@ def check(text):
     comma_rate = round(100 * text.count(",") / nw, 1)
     band = round(sum(1 for x in [len(words(s)) for s in sents] if 8 <= x <= 20) / max(1, len(sents)), 2)
     other_punct = len(re.findall(r"\(|:\s| – |;", text))
+    packed = {}
+    for k, pat in PACKED.items():
+        hits = [m.group(0) for m in re.finditer(pat, text)]
+        if hits: packed[k] = hits[:3]
+    packed_rate = round(100 * sum(len(re.findall(p_, text)) for p_ in PACKED.values()) / nw, 1)
     # Negativ kontrast
     negc = len(re.findall(r"\binte\b[^.!?]{0,80}\b(utan|däremot)\b", low)) + len(re.findall(r"är inte [^.!?]{1,40}\. (problemet|det|frågan)", low))
     # Typografi
@@ -149,6 +161,7 @@ def check(text):
         "rättande_förbehåll": disclaim, "kopula_undvikande": copula, "vaga_källor_och_samband": vague,
         "komma_före_konjunktion": comma_conj, "komman_per_100_ord": comma_rate,
         "andel_meningar_8_20_ord": band, "parentes_kolon_tankstreck": other_punct,
+        "packad_meningsbyggnad_per_100_ord": packed_rate, "packad_meningsbyggnad": packed,
     }
     # Bedömning (trösklar kalibrerade på testkorpusen, se references/testresultat.md)
     if t1: issues.append(f"{sum(t1.values())} nivå 1-fraser: skriv om dem")
@@ -169,9 +182,12 @@ def check(text):
     if len(plens) >= 4:
         m = mean(plens); cv = (sum((x - m) ** 2 for x in plens) / len(plens)) ** 0.5 / m
         if cv < 0.15: issues.append(f"alla stycken är nästan lika långa ({plens}): låt minst ett vara tydligt kortare eller längre")
-    if subj_first > 0.5 and conc_rate < 10: issues.append(f"{subj_first:.0%} av meningarna börjar med subjektet: flytta fram tid, plats, objekt eller bisats (mål ≤ 50 % när texten inte är faktatät)")
+    notes = []
+    if subj_first > 0.5 and conc_rate < 10: notes.append(f"{subj_first:.0%} av meningarna börjar med subjektet: flytta fram tid, plats, objekt eller bisats där det låter naturligt (sänker Undetectable, inte Grammarly)")
+    if packed_rate >= 1.5: notes.append(f"packad meningsbyggnad {packed_rate} per 100 ord (AI-text ofta 1,5–3): dela upp i enkla huvudsatser, t.ex. " + "; ".join(f"{k}: ”{v[0]}”" for k, v in packed.items()))
     if conc_rate < 5: issues.append(f"konkretion {conc_rate} per 100 ord (under 5 = hög risk): för lite namn, siffror, platser och datum. Starka detektorer flaggar generiskt innehåll oavsett stil. Använd detaljer ur källan eller be användaren om riktiga detaljer. Hitta aldrig på")
-    elif conc_rate < 7: res["notering"] = f"konkretion {conc_rate}: medelrisk, höj mot 7 bara med sanna detaljer"
+    elif conc_rate < 7: notes.append(f"konkretion {conc_rate}: medelrisk, höj mot 7 bara med sanna detaljer")
+    if notes: res["notering"] = "; ".join(notes)
     if comma_rate > 5 and nw >= 80:
         res["notering"] = (res.get("notering", "") + "; " if res.get("notering") else "") + \
             f"{comma_rate} komman per 100 ord (mänsklig svenska i snitt 2,8, men upp till 6): dela långa meningar om det går"

@@ -9,7 +9,7 @@
 | Undetectable (XLM-detektor) | Ja i praktiken | Gratis webb, inget konto | Bäst separation av de gratis: AI 99 %, mänskligt 2–18 % (en motion 51 %). Visar röda och gröna meningar. Bra stand-in för de starka klassificerarna |
 | Smodin | Påstått | Gratis webb, minst 1 000 tecken | Den stora siffran på sidan ("AI-genererad 75–93 %") är en säljteaser som visas även för mänsklig text. Läs `completelyGeneratedProbability` i svaret (`detect.js` gör det): mänskligt 0, AI 47–100 |
 | ZeroGPT | Ospecificerat | Gratis webb | Brusig på formell svenska: riksdagsmotioner från 2016 fick 32–96 %, Wikipedia från 2017 18–91 %. Mäter i praktiken formell, opersonlig stil |
-| Grammarly | Inte officiellt | Gratis webb | Ny modell i december 2026: ger bara en totalsiffra, inga markerade stycken. Mänsklig svenska 0 (8 av 8), AI-original 52–100, även väl omskriven AI-text 49–100. Reagerar starkt på komma före `och`/`men`/`för` (se `testresultat.md`). Före december: svag, AI-texter 0–45 % |
+| Grammarly | Inte officiellt | Gratis webb, minst cirka 40 ord | Ny modell i december 2026: en siffra för hela texten, som är andelen block som ser AI-skrivna ut (under cirka 20 % visas 0). Mänsklig svenska 0 på 20 av 20. Reagerar på AI:s meningsbyggnad, inte på ordval. Kan luras av två mellanslag efter punkt, vilket visar att den är skör |
 | GPTZero | Nej (en, es, fr, de, pt, zh) | Gratis webb; körs inte headless här | Varnar själv för att svenska bara stöds delvis. Chalmers: 0 % AI på alla svenska GPT-3.5-texter |
 | Originality.ai | Ja (Multi Language) | 3 gratis skanningar om dagen med konto | Aggressiv: flaggade en mänsklig svensk text som 100 % AI i AIMagasinets test |
 | Turnitin | Nej | Via lärosäte | AI-detektion bara på engelska, spanska, japanska, arabiska, nederländska, tyska och turkiska |
@@ -28,9 +28,11 @@ Skolverket säger att det saknas tillförlitliga verktyg. KTH, Lund och Uppsala 
 - **Smodin:** använd bara `completelyGeneratedProbability`. Under 1 000 tecken körs ingen analys.
 - **ZeroGPT:** 0 är lätt att nå för vardaglig text men svårt för formella rapporter, eftersom den även
   flaggar mänsklig formell svenska. Ett högt värde på en formell text säger lite.
-- **Grammarly:** sedan december 2026 en totalsiffra för hela texten. Mänsklig text får 0, nästan allt annat
-  50–100. Stryk komma före konjunktioner först; det gav 0 på tre av tio texter. Gemener i meningsbörjan och
-  text utan komman gav också 0, men det gör texten sämre och ska inte användas.
+- **Grammarly:** siffran är andelen av texten som ser AI-skriven ut, inte en sannolikhet. 50 betyder ungefär
+  halva texten. Mät styckena var för sig med `node detect.js --only grammarly --paragraphs fil.txt` för att se
+  vilket stycke som drar upp den, och skriv om det med enkel meningsbyggnad (SKILL.md steg 3 och 7). Två
+  mellanslag efter punkt, gemener i meningsbörjan och borttagna komman kan också ge 0, men det är fel i
+  inläsningen och används inte.
 
 ## Webbåtkomst
 

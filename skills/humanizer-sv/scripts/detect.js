@@ -1,13 +1,26 @@
 // Kör svenska texter genom fyra gratis AI-detektorer via deras webbsidor, som en vanlig besökare.
 // Användning: node detect.js [--only zerogpt,smodin,grammarly,undetectable] [--details] fil.txt ...
 // Kräver Playwright (npm i playwright@1) och Chromium. Smodin kräver minst 1 000 tecken.
-// --details skriver ut Undetectables röda meningar och Grammarlys markerade stycken på stderr.
+// --details skriver ut Undetectables röda meningar på stderr.
+// --paragraphs mäter varje stycke för sig i Grammarly (korta stycken slås ihop till minst 40 ord, Grammarlys
+//   ungefärliga minimum). Grammarly visar sedan december 2026 bara en siffra för hela texten, så det här är
+//   sättet att hitta vilket stycke som drar upp den.
 // Sidorna ändras: slutar en detektor svara, ta en skärmdump och uppdatera selektorn. Kringgå aldrig captcha.
 const { chromium } = require('playwright');
 const fs = require('fs');
 let args = process.argv.slice(2), only = ['zerogpt', 'smodin', 'grammarly', 'undetectable'];
 if (args[0] === '--only') { only = args[1].split(','); args = args.slice(2); }
-const DETAILS = args.includes('--details'); args = args.filter(a => a !== '--details');
+const DETAILS = args.includes('--details'), PARAS = args.includes('--paragraphs');
+args = args.filter(a => a !== '--details' && a !== '--paragraphs');
+function paragraphGroups(text) {
+  const out = []; let cur = [];
+  for (const p of text.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)) {
+    cur.push(p);
+    if (cur.join(' ').split(/\s+/).length >= 40) { out.push(cur.join('\n\n')); cur = []; }
+  }
+  if (cur.length) { if (out.length) out[out.length - 1] += '\n\n' + cur.join('\n\n'); else out.push(cur.join('\n\n')); }
+  return out;
+}
 async function zerogpt(browser, text) {
   const p = await (await browser.newContext({ viewport: { width: 1280, height: 1000 } })).newPage();
   let res = null;
@@ -51,8 +64,7 @@ async function grammarly(browser, text) {
   for (let i = 0; i < 40 && !res; i++) await p.waitForTimeout(1000);
   await p.context().close();
   if (!res) return { err: 'no response' };
-  if (DETAILS) console.error('GR SPANS:', (res.alertRanges || []).map(a => text.slice(a.begin, a.end).replace(/\n/g, ' ')).join(' ‖ '));
-  return { ai: res.score, spans: (res.alertRanges || []).length };
+  return { ai: res.score };
 }
 async function undetectable(browser, text) {
   const p = await (await browser.newContext({ viewport: { width: 1280, height: 1000 } })).newPage();
@@ -76,6 +88,16 @@ async function undetectable(browser, text) {
 }
 (async () => {
   const browser = await chromium.launch();
+  if (PARAS) {
+    for (const f of args) {
+      const groups = paragraphGroups(fs.readFileSync(f, 'utf8'));
+      for (const [i, g] of groups.entries()) {
+        let r; try { r = await grammarly(browser, g); } catch (e) { r = { err: e.message.split('\n')[0] }; }
+        console.log(JSON.stringify({ file: f.split('/').pop(), stycke: i + 1, words: g.split(/\s+/).length, grammarly: r, början: g.slice(0, 60).replace(/\n/g, ' ') }));
+      }
+    }
+    await browser.close(); return;
+  }
   for (const f of args) {
     const text = fs.readFileSync(f, 'utf8'); const out = { file: f.split('/').pop(), words: text.split(/\s+/).filter(Boolean).length };
     if (only.includes('zerogpt')) { try { out.zerogpt = await zerogpt(browser, text); } catch (e) { out.zerogpt = { err: e.message }; } }
