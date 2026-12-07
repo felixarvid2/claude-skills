@@ -59,6 +59,8 @@ skiljetecken. Behåll registret (en formell rapport ska inte bli talspråk). Kö
 ```bash
 python3 scripts/sv_check.py original.txt
 ```
+Ska texten mätas mot detektorerna (steg 7): mät originalet också, så att du vet om omskrivningen gör det
+bättre. AI-original kan redan få 0 i Grammarly, och en lätt omskrivning höjde en sådan text till 38.
 
 ### 1. Samla konkretion (gör detta innan du skriver om)
 Lista allt konkret som redan finns i texten: namn, platser, siffror, datum, institutioner, titlar, citat,
@@ -80,7 +82,11 @@ detektorer troligen ger högt utslag utan dem. I testet låg en klimatuppsats by
 
 ### 2. Bryt mallen (struktur)
 AI-svenska följer samma disposition oavsett ämne: tes ("X har blivit en allt viktigare del av…") →
-fördelar → risker → "Sammanfattningsvis… både möjligheter och utmaningar" → uppmaning. Gör så här:
+fördelar → risker → "Sammanfattningsvis… både möjligheter och utmaningar" → uppmaning. **Bryt den även när
+det inte finns några detaljer att lägga till.** Två skoltexter utan detaljer behöll fyra stycken (inledning,
+för, emot, slutsats) och fastnade på 28 och 70 i Grammarly. Samma innehåll i två eller tre stycken med
+ståndpunkten först, motargumentet inbakat i resonemanget och utan balanserande slutstycke fick 0, och
+Undetectable sjönk från 45–52 till 23–33 %. Gör så här:
 - Börja i materialet: en siffra, ett beslut, en iakttagelse. Inte i en allmän bakgrund.
 - Stryk meningar som inte bär information ("Det är viktigt att komma ihåg att varje situation är unik").
   Att stryka höjer konkretionen utan att något hittas på.
@@ -203,11 +209,16 @@ cd scripts && node detect.js omskriven.txt   # saknas Playwright: npm i playwrig
 node detect.js --only grammarly --paragraphs omskriven.txt
 ```
 Verktyget mäter block: stycken under cirka 40 ord (Grammarlys minimum, rubriken räknas med) slås ihop med
-nästa. Skriv tre varianter av varje flaggat block med enkel meningsbyggnad (steg 3), samma fakta och
+nästa, eller med föregående om de står sist. Varianterna mäts som hela blocket, så som verktyget skrev ut det. Skriv tre varianter av varje flaggat block med enkel meningsbyggnad (steg 3), samma fakta och
 ingenting nytt. Mät varianterna med `node detect.js --only grammarly variant1.txt variant2.txt …`, behåll en
 som får 0 och mät sedan hela texten igen. Ett block kan få en annan siffra ensamt än i hela texten, så det
 är helheten som räknas. Gör högst två sådana varv. Rätta inte rytm eller ordföljd efteråt (det kan höja
 Grammarly igen), bara riktiga fel. Läs texten till sist: den ska fortfarande vara bra svenska.
+
+**Fastnar texten ändå** (alla block får 0 men helheten inte, eller inget block går ner efter två varv): då
+är det oftast dispositionen och inte meningarna. Gör om helheten enligt steg 2: färre stycken, ståndpunkten
+först, inget för/emot-schema. Det tog båda texterna som hade fastnat i testet till 0. Hjälper inte det:
+säg till användaren vad som höll kvar poängen och var egna detaljer eller ett eget utkast skulle hjälpa mest.
 
 I blindtestet fick fyra nya AI-texter 57, 58, 0 och 71 i Grammarly efter steg 0–6 och 0 på alla fyra efter ett
 eller två varv. Undetectable sjönk samtidigt från 69–99 till 19–45. Ofta är det en enda hopklämd mening som

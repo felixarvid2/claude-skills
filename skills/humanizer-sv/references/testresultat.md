@@ -320,6 +320,22 @@ Hur stabil är en 0:a? Sex småändringar var i tre av texterna (ett ord eller e
 `jobbar` → `arbetar`, `Lamporna` → `Belysningen`): 17 av 18 låg kvar på 0. En gick till 30
 (`kommer att ha nytta av den i vardagen` → `får det lättare i vardagen`). Mät igen efter egna ändringar.
 
+### Blindrunda 4: skoltexter utan detaljer
+
+Samma upplägg som runda 3, men tre allmänna skoltexter och en elev utan egna detaljer. ZeroGPT / Grammarly /
+Undetectable.
+
+| Text | AI-original | Efter skillen (agent) | Mallen bruten för hand, samma fakta |
+|---|---|---|---|
+| uppsats, sociala medier | 97 / 100 / 99 | 17 / 70 / 52 | – / 0 / 26 och – / 0 / 33 |
+| debattinlägg, skolmat | 23 / 0 / 78 | 0 / 0 / 64 | |
+| argumenterande, fyradagarsvecka | 77 / 100 / 84 | 0 / 28 / 45 | – / 0 / 23 och – / 46 / 24 |
+
+Agenten behöll dispositionen inledning → för → emot → slutsats. I uppsatsen fick inget block 0 efter två
+varv, och i den argumenterande texten fick varje block 0 men helheten 28. När innehållet skrevs om i två
+stycken med ståndpunkten först och motargumentet inbakat fick tre av fyra versioner 0. Debattinläggets
+original fick redan 0, och agentens första utkast höjde det till 38 innan varvet tog ner det igen.
+
 ## Mönster
 
 1. Konkretion under 3 per 100 ord gav 53–99 i Undetectable oavsett stil. Över 10 gav 10–17.
@@ -334,3 +350,4 @@ Hur stabil är en 0:a? Sex småändringar var i tre av texterna (ett ord eller e
 8. Wikipedias drag från 2026 (8–20-ordsmeningar, rättande förbehåll, `fungerar som`, vaga källor) höjde
    Undetectable med 6–23 procentenheter när de fördes in i texter som klarade sig.
 9. En människas eget utkast som AI bara putsar får 0 i Grammarly. Samma innehåll omskrivet av AI får 42–100.
+10. AI:s disposition (inledning, för, emot, balanserad slutsats) håller kvar Grammarly även när varje mening är enkel. Bryt den även utan nya detaljer.
