@@ -351,6 +351,19 @@ Grammarly gick till 0 på alla tre. Mobiltexten fastnade på 35 trots att varje 
 först när den skrevs om som ett stycke med ståndpunkten först. Undetectable och ZeroGPT ligger kvar högt
 när det inte finns några egna detaljer, precis som tidigare.
 
+### Blindrunda 6: blandade genrer
+
+| Text | AI-original | Efter steg 0–6 (bara Grammarly) | Efter skillen |
+|---|---|---|---|
+| mejl till kollegor | 90 / 27 / 99 | – / 63 / – | 0 / 0 / 80 |
+| projektrapport | 96 / 45 / 59 | – / 100 / – | 16 / 0 / 30 |
+| restaurangrecension | 49 / 63 / 86 | – / 0 / – | 0 / 0 / 45 |
+| uppsats, 317 ord | 98 / 55 / 86 | – / 100 / – | 82 / 0 / 76 |
+
+Grammarly 0 på alla fyra efter ett eller två varv (uppsatsen dessutom en omgörning av dispositionen).
+Utkasten som hackade upp texten i korta meningar låg högre än originalen. I varvet var det varianterna som
+låg närmast originalets meningar som fick 0. Uppsatsen krympte från 317 till 212 ord och tappade en poäng.
+
 ## Mönster
 
 1. Konkretion under 3 per 100 ord gav 53–99 i Undetectable oavsett stil. Över 10 gav 10–17.
@@ -366,3 +379,4 @@ när det inte finns några egna detaljer, precis som tidigare.
    Undetectable med 6–23 procentenheter när de fördes in i texter som klarade sig.
 9. En människas eget utkast som AI bara putsar får 0 i Grammarly. Samma innehåll omskrivet av AI får 42–100.
 10. AI:s disposition (inledning, för, emot, balanserad slutsats) håller kvar Grammarly även när varje mening är enkel. Bryt den även utan nya detaljer.
+11. Enkel meningsbyggnad betyder upplösta inskott och svansar, inte korta meningar. Uppstyckad text höjde Grammarly.

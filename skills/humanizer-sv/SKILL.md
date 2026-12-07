@@ -110,7 +110,9 @@ Undetectable sjönk från 45–52 till 23–33 %. Gör så här:
 
 ### 3. Meningar (byggnad, ordföljd och rytm)
 - **Bygg enkelt.** Skriv en sak per huvudsats och bind ihop dem med `och`, `men` eller punkt. Packa inte in
-  information i inskott, appositioner och relativsvansar:
+  information i inskott, appositioner och relativsvansar. Det betyder inte korta meningar: att hacka upp en
+  text i många korta meningar höjde Grammarly (ett mejl 27 → 63, en rapport 45 → 100). Lös bara upp de
+  packade konstruktionerna och låt resten stå:
   - `Sedan hösten 2021 är jag projektassistent på Kodkraft i Örebro, ett IT-bolag med ett åttiotal anställda.`
     → `Jag har jobbat på Kodkraft i Örebro sedan hösten 2021 och är projektassistent där. Företaget har
     ungefär åttio anställda.`
@@ -177,7 +179,8 @@ Se `references/ai-markorer.md` för hela listan i nivåer. Kort version:
 ```bash
 python3 scripts/sv_check.py omskriven.txt
 ```
-Åtgärda allt i listan `åtgärder`. Målen:
+Åtgärda allt i listan `åtgärder`. Krockar en rytmvarning med en Grammarly-mätning i steg 7 vinner
+mätningen. Målen:
 - inga nivå 1-fraser, tolkande glosor, rättande förbehåll eller negativa kontraster
 - högst ett komma före konjunktion per 300 ord, och helst högst 5 komman per 100 ord (det senare är
   bara en notering: mänsklig svenska varierar 0–6)
@@ -211,16 +214,19 @@ cd scripts && node detect.js omskriven.txt   # saknas Playwright: npm i playwrig
 node detect.js --only grammarly --paragraphs omskriven.txt
 ```
 Verktyget mäter block: stycken under cirka 40 ord (Grammarlys minimum, rubriken räknas med) slås ihop med
-nästa, eller med föregående om de står sist. Varianterna mäts som hela blocket, så som verktyget skrev ut det. Skriv tre varianter av varje flaggat block med enkel meningsbyggnad (steg 3), samma fakta och
-ingenting nytt. Mät varianterna med `node detect.js --only grammarly variant1.txt variant2.txt …`, behåll en
+nästa, eller med föregående om de står sist. Varianterna mäts som hela blocket, så som verktyget skrev ut det. Skriv tre varianter av varje flaggat block med samma fakta och ingenting nytt: en som ligger nära
+originalets meningar och bara löser upp de packade konstruktionerna, och två friare. I blindtesterna var det
+oftast varianten nära originalet som fick 0. Nära gränsen beter sig Grammarly nästan slumpmässigt, så det är
+fler varianter som hjälper, inte en bättre teori. Mät varianterna med `node detect.js --only grammarly variant1.txt variant2.txt …`, behåll en
 som får 0 och mät sedan hela texten igen. Ett block kan få en annan siffra ensamt än i hela texten, så det
 är helheten som räknas. Gör högst två sådana varv. Rätta inte rytm eller ordföljd efteråt (det kan höja
 Grammarly igen), bara riktiga fel. Läs texten till sist: den ska fortfarande vara bra svenska.
 
 **Fastnar texten ändå** (alla block får 0 men helheten inte, eller inget block går ner): då är det oftast
 dispositionen och inte meningarna. Det får du göra redan efter första varvet, och det räknas inte som ett av
-de två. Varianter får ändra styckeindelningen. Gör om helheten enligt steg 2: färre stycken, ståndpunkten
-först, inget för/emot-schema. Det tog båda texterna som hade fastnat i testet till 0, och i nästa blindrunda
+de två. Varianter får ändra styckeindelningen. Gör om helheten enligt steg 2: ståndpunkten först, inget
+för/emot-schema och en annan styckeindelning (oftast färre stycken, men att dela ett långt stycke hjälpte
+också en gång). Efter omgörningen får du mäta block och göra varianter igen, högst två varv till. Det tog båda texterna som hade fastnat i testet till 0, och i nästa blindrunda
 gick tre allmänna skoltexter från 100, 100 och 66 till 0 med det. Hjälper inte det:
 säg till användaren vad som höll kvar poängen och var egna detaljer eller ett eget utkast skulle hjälpa mest.
 

@@ -102,7 +102,10 @@ def check(text):
             if j - i >= 2: runs.append((L[i:j + 1], sentences(p)[i][:60])); i = j + 1
             else: i += 1
     lens = [len(words(s)) for s in sents]
-    short_frag = sum(1 for x in lens if x <= 4)
+    def is_frag(s_):  # kort och utan finit verb: "Vissa mer än andra." men inte "Torsken var perfekt stekt."
+        w = [x.lower() for x in words(s_)]
+        return len(w) <= 4 and not any(x in FINITE or re.fullmatch(r"\w{2,}(ar|er|ir|or|de|te|dde|tte|ade|ts|ds)", x) for x in w)
+    short_frag = sum(1 for s_ in sents if is_frag(s_))
     long_chain = sum(1 for s in sents if len(words(s)) >= 40 and s.count(",") >= 4)
     gloss = {pat: n for pat in GLOSS if (n := len(re.findall(pat, low)))}
     disclaim = {pat: n for pat in DISCLAIM if (n := len(re.findall(pat, low)))}
