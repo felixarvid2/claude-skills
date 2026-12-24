@@ -22,6 +22,7 @@ Claude Code skills from my projects. Copy a folder from `skills/` to `~/.claude/
 | [autonomous-github-release](skills/autonomous-github-release/SKILL.md) | any GitHub repo, incl. Claude Code cloud sessions | cut a release on your own: version, notes since the last release, a notes-file PR that triggers the release workflow (template included), verify the assets |
 | [ashfall-region-pipeline](skills/ashfall-region-pipeline/SKILL.md) | [Ashfall](https://github.com/felixarvid2/Ashfall) | how a region or game phase is planned, built, tested and shipped |
 | [humanizer-sv](skills/humanizer-sv/SKILL.md) | Swedish text | rewrite Swedish text so it reads as human and scores low in AI detectors: measured rules (concreteness, V2 word order, rhythm, Swedish AI phrases and typography), a checker script and a runner for four free detectors |
+| [rattle-linux-apps](skills/rattle-linux-apps/SKILL.md) | programs in [Rattle](https://github.com/anthropics/rattle), Anthropic's Rust-like language | build the compiler from source and resume it, the Rust dialect and what it refuses, call C libraries, check with rustc first, run tests without Bazel, package; scripts included |
 | [enchanted-wilds-director](skills/enchanted-wilds-director/SKILL.md) | [The Enchanted Wilds](https://github.com/felixarvid2/enchanted-wilds) | entrypoint: project map, conventions (metres, +Z forward, event bus, state.data, file ownership), build-run-verify loop, which sibling skill to load |
 | [enchanted-wilds-gameplay](skills/enchanted-wilds-gameplay/SKILL.md) | [The Enchanted Wilds](https://github.com/felixarvid2/enchanted-wilds) | player controller (combo, heavy, dodge i-frames, abilities, mana), progression numbers, adding a quest/item/ability/region through the data tables, progression-path checklist |
 | [enchanted-wilds-game-feel](skills/enchanted-wilds-game-feel/SKILL.md) | [The Enchanted Wilds](https://github.com/felixarvid2/enchanted-wilds) | hit-stop, shake, knockback tiers with the real values; telegraph timing (anticipation, active, recovery) and an enemy-attack readability checklist |
@@ -47,6 +48,9 @@ treat the examples as a checklist to re-check, not as facts for every game.
 `krabba-passet-release` is specific to the game's source in [felixarvid2/test](https://github.com/felixarvid2/test)
 (`natverksspel/`); its source of truth, like the two general three.js/Playwright skills, is that repo's
 `.claude/skills/` (`playwright-webgl-testing` is also kept in Ashfall, merged from both projects). The general skills come from one project: re-check versions and paths before relying on them.
+
+`rattle-linux-apps` comes from the calendar in [LFS-programs](https://github.com/felixarvid2/LFS-programs) (`rattle/`), built without proofs.
+Rattle's own repo has skills for contracts and proofs. Versions and times are for the commit that the skill names.
 
 `game-ui-ux` and `threejs-game-ui-designer` are third-party skills, copied with their licences; each folder's
 `SOURCE.md` names the upstream repo and commit.
